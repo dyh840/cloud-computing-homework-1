@@ -1,0 +1,24 @@
+历史终端输出摘录（来自此前实验过程的聊天记录；不是本次重新运行生成的日志）
+
+1. 本机 WSL 中运行 tRPC-Cpp helloworld 客户端
+
+命令：
+cd ~/trpc-cpp
+./bazel-bin/examples/helloworld/test/fiber_client \
+  --client_config=./examples/helloworld/test/conf/trpc_cpp_fiber.yaml
+
+终端输出：
+FLAGS_service_name:trpc.test.helloworld.Greeter
+FLAGS_client_config:./examples/helloworld/test/conf/trpc_cpp_fiber.yaml
+default -> sinks -> stdout not found!
+get rsp msg: Hello, fiber
+
+2. 阿里云 ECS 上编译 mini-Chord
+
+终端结果摘录：
+INFO: Elapsed time: 799.474s, Critical Path: 16.64s
+INFO: 899 processes: 143 internal, 756 linux-sandbox.
+INFO: Build completed successfully, 899 total actions
+
+说明：mini-Chord 的真实 Put/Get 请求记录见 put.log 和 get.log。
+
