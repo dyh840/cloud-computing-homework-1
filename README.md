@@ -15,7 +15,10 @@
 python3 examples/mini_chord/make_config.py \
   127.0.0.1:12345 127.0.0.1:12346 127.0.0.1:12347 \
   --output examples/mini_chord/conf
-bazel build //examples/mini_chord:chord_server //examples/mini_chord:chord_client
+bazel build --jobs=2 \
+  --cxxopt=-include --cxxopt=cstdint --cxxopt=-Wno-template-body \
+  --conlyopt=-include --conlyopt=arpa/inet.h \
+  //examples/mini_chord:chord_server //examples/mini_chord:chord_client
 ```
 
 在三个终端分别执行：
