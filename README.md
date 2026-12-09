@@ -6,6 +6,7 @@
 
 - `examples/mini_chord/`：服务端、客户端、proto、Bazel 构建文件和配置生成脚本。
 - `evidence/put.log`、`evidence/get.log`：2026 年 11 月在三台 ECS 上实际运行的请求日志，分别记录 300 次成功写入和 300 次成功读取。
+- `evidence/helloworld-and-build-transcript.txt`：此前终端输出的摘录，记录 helloworld 客户端成功调用和 mini-Chord 编译成功；文件中注明了摘录来源。
 
 ## 编译与运行
 
