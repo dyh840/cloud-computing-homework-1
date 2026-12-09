@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package trpc.mini.chord;
+
+service Chord {
+  rpc Put (PutRequest) returns (PutReply) {}
+  rpc Get (GetRequest) returns (GetReply) {}
+}
+
+message PutRequest {
+  string key = 1;
+  string value = 2;
+  repeated uint32 path = 3;
+}
+
+message PutReply {
+  bool ok = 1;
+  uint32 owner = 2;
+  repeated uint32 path = 3;
+  string error = 4;
+}
+
+message GetRequest {
+  string key = 1;
+  repeated uint32 path = 2;
+}
+
+message GetReply {
+  bool ok = 1;
+  bool found = 2;
+  string value = 3;
+  uint32 owner = 4;
+  repeated uint32 path = 5;
+  string error = 6;
+}
+
